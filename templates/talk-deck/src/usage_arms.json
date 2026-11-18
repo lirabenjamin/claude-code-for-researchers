@@ -1,0 +1,49 @@
+{
+ "access": {
+  "conversations": 278,
+  "teachers": 24,
+  "tm": 185,
+  "tm_share": 0.6655,
+  "isf": 51,
+  "isf_share": 0.1835,
+  "prompts_median": 2.0,
+  "prompts_mean": 3.35
+ },
+ "reminder": {
+  "conversations": 792,
+  "teachers": 70,
+  "tm": 522,
+  "tm_share": 0.6591,
+  "isf": 125,
+  "isf_share": 0.1578,
+  "prompts_median": 3.0,
+  "prompts_mean": 5.13
+ },
+ "tests": {
+  "tm_lpm_diff": -0.0064,
+  "tm_lpm_se": 0.0682,
+  "tm_lpm_p": 0.9255,
+  "isf_lpm_diff": -0.0256,
+  "isf_lpm_p": 0.5023,
+  "tm_chi2_p_unclustered": 0.8468,
+  "prompts_mwu_teacher_p": 0.5655,
+  "prompts_ols_diff": 1.775,
+  "prompts_ols_se": 0.73,
+  "prompts_ols_p": 0.0151,
+  "clusters": 94
+ },
+ "teacher": {
+  "prompts": {
+   "mwu_p": 0.9611,
+   "ols_diff": 14.056,
+   "ols_p": 0.3628,
+   "clusters": 55
+  },
+  "words": {
+   "mwu_p": 0.7957,
+   "ols_diff": 194.689,
+   "ols_p": 0.1102,
+   "clusters": 55
+  }
+ }
+}

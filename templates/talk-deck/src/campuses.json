@@ -1,0 +1,108 @@
+{
+  "note": "Study map. EXAMPLE DATA: the three sites, their coordinates and all counts below are made up. Replace them with your own study sites. Per-location counts should sum to the box totals. Circle area follows teachers. The box rows build one per key press, each with the matching count on every dot (`field`; `short` is the dot wording). After changing the view, re-bake the offline basemap with `npm run bake-map`.",
+  "caption": "Example data: replace with your study sites",
+  "experiment": {
+    "title": "A preregistered field experiment",
+    "totals": [
+      {
+        "n": 4,
+        "what": "schools",
+        "field": "schools"
+      },
+      {
+        "n": 12,
+        "what": "school–department clusters"
+      },
+      {
+        "n": 40,
+        "what": "teachers",
+        "field": "teachers"
+      },
+      {
+        "n": 600,
+        "what": "students",
+        "field": "students"
+      },
+      {
+        "n": 3000,
+        "what": "student–course observations",
+        "field": "observations",
+        "short": "observations"
+      }
+    ]
+  },
+  "locations": [
+    {
+      "id": "site_a",
+      "city": "Site A",
+      "lat": 39.95,
+      "lon": -75.17,
+      "schools": 2,
+      "teachers": 20,
+      "students": 300,
+      "observations": 1500
+    },
+    {
+      "id": "site_b",
+      "city": "Site B",
+      "lat": 40.08,
+      "lon": -75.38,
+      "schools": 1,
+      "teachers": 12,
+      "students": 180,
+      "observations": 900
+    },
+    {
+      "id": "site_c",
+      "city": "Site C",
+      "lat": 39.83,
+      "lon": -75.45,
+      "schools": 1,
+      "teachers": 8,
+      "students": 120,
+      "observations": 600
+    }
+  ],
+  "steps": [
+    {
+      "box": {
+        "lon": [
+          -75.9,
+          -74.6
+        ],
+        "lat": [
+          39.6,
+          40.35
+        ]
+      },
+      "radius_per_sqrt_teacher": 2.2,
+      "places": [],
+      "dots": [
+        {
+          "name": "Site A",
+          "group": [
+            "site_a"
+          ],
+          "dx": 90,
+          "dy": 0
+        },
+        {
+          "name": "Site B",
+          "group": [
+            "site_b"
+          ],
+          "dx": 90,
+          "dy": 0
+        },
+        {
+          "name": "Site C",
+          "group": [
+            "site_c"
+          ],
+          "dx": 90,
+          "dy": 0
+        }
+      ]
+    }
+  ]
+}

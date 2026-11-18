@@ -1,6 +1,6 @@
 ---
 title: "Claude Code for Researchers"
-subtitle: "Slides, a runbook, and 18 installable skills for research work"
+subtitle: "Slides, a runbook, and 19 installable skills for research work"
 ---
 
 This site packages a working Claude Code setup for empirical research: the [slide deck](https://docs.google.com/presentation/d/1j67OxP7MQudUdp6t-OtCPzaASTS8nBktCXalzXrvC1g/present), a [CLAUDE.md template](TEMPLATE_CLAUDE.md), and [18 ready-to-install skills](skills/index.qmd).
@@ -27,12 +27,12 @@ cp -r skills/pipeline-audit ~/.claude/skills/
 
 Restart Claude Code. The skill is now callable as `/pipeline-audit`.
 
-12 of the 18 skills need configuration before first use. Grep for `{{` in a `SKILL.md` to find placeholder variables: paths, phone numbers, credentials. The "Needs config?" column on [the skills page](skills/index.qmd) lists the API keys, CLIs, and accounts required by each skill.
+13 of the 19 skills need configuration before first use. Grep for `{{` in a `SKILL.md` to find placeholder variables: paths, phone numbers, credentials. The "Needs config?" column on [the skills page](skills/index.qmd) lists the API keys, CLIs, and accounts required by each skill.
 
 ## Navigation
 
 - [**Slides**](https://docs.google.com/presentation/d/1j67OxP7MQudUdp6t-OtCPzaASTS8nBktCXalzXrvC1g/present) — the concept deck behind the walkthrough
-- [**Skills**](skills/index.qmd) — 18 installable slash commands
+- [**Skills**](skills/index.qmd) — 19 installable slash commands
 - [**CLAUDE.md template**](TEMPLATE_CLAUDE.md) — the starter file for your own global memory
 
 ## About the walkthrough

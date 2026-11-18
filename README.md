@@ -1,6 +1,6 @@
 # Claude Code for Researchers
 
-Slides, a runbook, a CLAUDE.md template, and 18 installable skills for using Claude Code in research work. By Ben Lira. Share freely.
+Slides, a runbook, a CLAUDE.md template, and 19 installable skills for using Claude Code in research work. By Ben Lira. Share freely.
 
 ## What's here
 
@@ -29,8 +29,11 @@ Slides, a runbook, a CLAUDE.md template, and 18 installable skills for using Cla
     ├── render-survey/
     ├── research-writing/
     ├── semantic-pipeline/
+    ├── talk-slides/
     ├── wbl-form-filler/
     └── zotero-fetch/
+templates/
+└── talk-deck/          # React + Remotion talk deck used by the talk-slides skill
 ```
 
 ## Installing the skills
@@ -79,6 +82,7 @@ After installing, **restart Claude Code** (or start a fresh session). Skills app
 | `latex-gdoc-roundtrip` | Requires the `gws` CLI |
 | `semantic-pipeline` | Needs `OPENAI_API_KEY` for the document-level step, plus a dedicated Python venv |
 | `zotero-fetch` | Needs `ZOTERO_API_KEY` and `ZOTERO_USER_ID` in your shell env |
+| `talk-slides` | Copy `templates/talk-deck/` to a new folder per talk and run `npm install` (Node 18+, Python 3). The template is a real talk with example map data; replace its content. |
 
 The other 6 skills (`aspredicted`, `data-analysis`, `latex-workflow`, `pipeline-audit`, `quarto-version-toggle`, `research-writing`) work out of the box.
 
