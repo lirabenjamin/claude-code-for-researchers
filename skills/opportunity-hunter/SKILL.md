@@ -98,7 +98,7 @@ Query patterns:
 3. The details (title, deadline, eligibility) match what the search snippet said
 
 **If a link fails or doesn't match:**
-- Try to find the correct URL via a follow-up WebSearch
+- Try to find the correct URL via a follow-up WebSearch (e.g., search the organization's careers page directly)
 - If you still can't get a working link, mark it as `🔗 Link unverified — check [organization website]` and provide the org's main URL instead
 - NEVER include a dead or unverified link without flagging it
 
@@ -112,8 +112,8 @@ Query patterns:
 **Common link pitfalls to watch for:**
 - Job board links expire quickly — always verify
 - Company career pages use JS rendering that WebFetch can't parse — provide a search path instead (e.g., "Search careers.microsoft.com for '{FIELD}'")
-- Grant program URLs change year-to-year
-- Academic job board aggregators may link to expired postings
+- Grant program URLs change year-to-year — fetch the current page, don't assume last year's URL still works
+- Academic job board aggregators may link to expired postings — check the source institution's page
 
 ---
 
@@ -147,7 +147,7 @@ Create a structured markdown report with these sections:
 - Total opportunities found: X
 - Top 3 highlights (with one-line reason each)
 - Urgent deadlines in next 30 days
-- Key seasonal note
+- Key seasonal note (e.g., "Academic market peaks Aug-Dec; most TT postings appear in Sept-Nov")
 
 ## A. Academic Jobs (Tenure-Track)
 | # | Position | Institution | Fit Score | Deadline | Link |
@@ -217,11 +217,11 @@ These are **critical**. Violating them makes the report useless.
 
 1. **Never fabricate a listing.** Every opportunity must come from an actual WebSearch or WebFetch result.
 2. **Flag unverified deadlines** with ⚠️. If a deadline cannot be confirmed from the source page, say so explicitly.
-3. **Do not guess application URLs.** Only include links you actually retrieved AND verified via WebFetch.
+3. **Do not guess application URLs.** Only include links you actually retrieved AND verified via WebFetch. If a link returned 404 or a generic page, do NOT include it as-is.
 4. **Every link in the final report must be WebFetch-verified.** If you could not load the page, mark it with `🔗 Link unverified` and explain how to find it manually.
 5. **If a search returns no relevant results for a category, say so.** Do not fill the section with tangentially related results to look comprehensive.
 6. **Distinguish between confirmed open positions and recurring annual opportunities** where the current cycle may not be open yet.
-7. **Never construct URLs by pattern-matching.**
+7. **Never construct URLs by pattern-matching** (e.g., guessing that a company's job page follows a template). Only use URLs returned by WebSearch or confirmed by WebFetch.
 8. **If WebFetch fails on a JS-heavy page** (common for Ashby, Greenhouse, Workday, Lever), note this and provide a manual search path.
 
 ---

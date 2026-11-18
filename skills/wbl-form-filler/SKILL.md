@@ -14,6 +14,10 @@ This skill helps fill out the two Wharton Behavioral Lab JotForm study submissio
 
 ## Workflow
 
+### Step 0 (REQUIRED): Pre-submission check
+
+Before generating the template or filling anything, verify the study itself. Common errors that get submissions flagged by the lab: typos, wrong or missing completion redirects (e.g., a Prolific redirect on a CloudResearch Connect study), the wrong consent form, broken screeners, and leftover placeholder text. Open the survey link in an incognito window, walk every condition to the end, and confirm the redirect and completion code match the recruiting platform. Do not skip this step even if the user says they already checked; proceed to Step 1 only after every item passes.
+
 ### Step 1: Generate the MD template
 
 When the user asks to fill a WBL form, generate the appropriate markdown template below so they can fill it in and paste it back. Pre-fill any known defaults the user has stored.
@@ -94,6 +98,7 @@ The defaults block below is an example. Replace with your own name, email, facul
 
 ## Requirements
 - Study Requirements: (No mobiles / Audio / Microphone / Writing / Desktop Only / Tablet Only / Mobile Only / Bot Check / LLM Check / None of these)
+  - ⚠ **CHECK "Writing"** if the study has ANY open-ended text responses — **including chatting with a bot/LLM (a bot conversation counts as writing).** Always prompt the user to confirm this box.
 
 ## Additional Comments
 ```
@@ -154,4 +159,5 @@ The defaults block below is an example. Replace with your own name, email, facul
 - Checkboxes for study requirements (MKT) need individual toggling.
 - The MKT form scrolls — you may need to read the page multiple times or use `ref_id` to find lower fields.
 - Always re-read the page (`read_page`) immediately before filling, as refs can go stale.
+- **"Writing" requirement — ALWAYS PROMPT:** Before submitting either form, remind the user to flag the **"Writing"** requirement whenever the study has open-ended responses OR involves **chatting with a bot/LLM**. Bot conversations count as writing, and missing this box is a common reason the lab flags a submission.
 - **Never click Submit.** Let the user review first.

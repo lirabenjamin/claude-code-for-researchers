@@ -5,7 +5,7 @@ description: Interact with Google Workspace (Drive, Docs, Sheets, Gmail, Calenda
 
 # Google Workspace CLI (`gws`)
 
-Installed globally at `/opt/homebrew/bin/gws` (v0.11.1+). Authenticated as `lira.benjamin@gmail.com`. Credentials stored in `~/.config/gws/`.
+Installed globally at `/opt/homebrew/bin/gws` (v0.11.1+). Authenticate once with `gws auth login`. Credentials stored in `~/.config/gws/`.
 
 ## Command Pattern
 
