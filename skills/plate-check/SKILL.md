@@ -174,7 +174,7 @@ Generate a single self-contained HTML file (inline CSS/JS, zero external depende
 
 3. **Horizon Calendar** — Monthly grid spanning ~6 months (current month through ~5 months out). Each month is a column. Show ONLY hard deadlines, conferences, talks, and key target dates — NOT daily meetings from Google Calendar. Color-code by type (deadline=red, conference=purple, talk=cyan, target=yellow, meeting=orange). Include a legend. This is a strategic view, not a daily schedule.
 
-4. **Projects Grid** — 2-column grid of project cards grouped by category. Each card has: colored top border by priority, status dot, title, badge (JMP/Overdue/Waiting/Action/Handed Off), current status line, next action, and optionally a pipeline visualization (step → step → step with current highlighted).
+4. **Projects Grid** — 2-column grid of project cards grouped by category (e.g., Research, Teaching, Job Applications). Each card has: colored top border by priority, status dot, title, badge (JMP/Overdue/Waiting/Action/Handed Off), current status line, next action, and optionally a pipeline visualization (step → step → step with current highlighted).
 
 5. **This Week + Next Timeline** — Sticky sidebar showing day-by-day events for the next ~2 weeks. Sourced from Google Calendar. Compact format: day label, bullet events with times. Mark today, flag overdue items. Include conference blocks.
 

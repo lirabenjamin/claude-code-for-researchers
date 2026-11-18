@@ -120,6 +120,7 @@ Always ask: *who exactly?*
 - Cut aggressively during revision.
 - Replace phrases with single words when possible.
 - Remove throat-clearing.
+- Remove teaser signposts. Do not announce or locate a point with a metaphor ("The cause sits one step earlier.", "The reason is upstream.", "The problem runs deeper."). State the point itself. Bad: "The cause sits one step earlier. Participants rate the ad from their belief..." Good: "The manipulation did not change participants' belief about the product, and that belief drives the ad rating."
 
 Useful mindset:
 

@@ -1,6 +1,6 @@
 ---
 name: zotero-fetch
-description: Fetch a Zotero collection's items and PDFs to a local folder so Claude can read them. Use when the user wants to read, analyze, summarize, or reference papers from a specific Zotero collection by name (e.g., "read my Zotero collection link_sudip", "fetch papers from my twins collection and summarize"). Creates an index.json with metadata and downloads all PDFs.
+description: Fetch a Zotero collection's items and PDFs to a local folder so Claude can read them. Use when the user wants to read, analyze, summarize, or reference papers from a specific Zotero collection by name (e.g., "read my Zotero collection lit_review", "fetch papers from my methods collection and summarize"). Creates an index.json with metadata and downloads all PDFs.
 ---
 
 # Zotero Fetch
@@ -42,11 +42,11 @@ When the user asks for papers from a Zotero collection:
 
 ## Typical workflow
 
-User: "Fetch my zotero collection link_sudip and summarize each paper"
+User: "Fetch my zotero collection lit_review and summarize each paper"
 
 Claude:
-1. Runs `python ~/.claude/skills/zotero-fetch/fetch_collection.py link_sudip`
-2. Reads the resulting `zotero_cache/link_sudip/index.json`
+1. Runs `python ~/.claude/skills/zotero-fetch/fetch_collection.py lit_review`
+2. Reads the resulting `zotero_cache/lit_review/index.json`
 3. For each entry with a `pdf_path`, reads the PDF and writes a short summary
 4. Produces a synthesis
 

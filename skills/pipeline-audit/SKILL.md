@@ -1,15 +1,15 @@
 ---
 name: pipeline-audit
-description: Audit a research data-code-output-manuscript pipeline for correctness and consistency. Use this skill whenever the user wants to verify their analysis pipeline, check for bugs in statistical code, find hardcoded numbers in a manuscript, or ensure narrative descriptions match the actual results. Trigger phrases include "check my pipeline", "audit my code", "make sure my results are consistent", "verify my manuscript", "find magic numbers", or any request to do a full review of a research project's code and writeup.
+description: Audit a research data-code-output-manuscript pipeline for correctness and consistency. Use this skill whenever the user wants to verify their analysis pipeline, check for bugs in statistical code, find hardcoded numbers in a manuscript, or ensure narrative descriptions match the actual results. Trigger phrases include "check my pipeline", "audit my code", "make sure my results are consistent", "verify my manuscript", "find magic numbers", "is this ready to submit", "scrub internal language", or any request to do a full review of a research project's code and writeup before submission or public release.
 ---
 
 # Research Pipeline Audit
 
 This skill performs a comprehensive audit of a research project to ensure the data → code → output → manuscript pipeline is correct, clean, and internally consistent. It is designed to run with a capable model and catch errors a human reviewer might miss.
 
-## The Four Audit Tasks
+## The Five Audit Tasks
 
-Run all four in sequence. Report findings for each before moving to the next.
+Run all five in sequence. Report findings for each before moving to the next.
 
 ---
 
@@ -39,6 +39,8 @@ For every analytic data frame: assert `nrow == n_distinct(pid)` and report any f
   - Pre/post and treatment/control splits are defined correctly
   - Any optimization problems (e.g. cvxpy) have correct objective, constraints, and variable shapes
   - Standard errors and confidence intervals are computed correctly
+  - **Every reported statistic is paired with its own p-value.** For each "estimate (statistic, p)" in the output, trace both numbers to the same model object AND the same parameter. Fitted objects carry several estimates (intercept, slope, limit estimate) next to one headline p-value, and pulling the label from one and the p from another produces a result that is wrong but plausible. Flag any emit/print that takes an estimate and a p-value from different fields (e.g., `fit$coefficients[1]` with `test$pval`).
+  - **Check the parameterization a package uses before naming a parameter.** The same test is parameterized differently across sources, so the parameter that carries the test can switch. Known trap: in Egger (1997), the *intercept* of z on precision is the asymmetry test; in `metafor::regtest()` (default `predictor = "sei"`), the asymmetry test is the *slope* (`zval`, `dfs`, `pval`) and the intercept is the limit estimate (`est`, the effect at SE = 0). Report Egger as "t(df) = zval, p = pval", never as "intercept = …, p = pval".
 - Flag any discrepancy between what the code does and what the methods section says it does
 - Check for off-by-one errors in indexing, period definitions, or subsetting
 - Check that transformations (standardization, log, etc.) are applied consistently across train/test or pre/post splits
@@ -92,12 +94,40 @@ Goal: what the paper says should match what the numbers show.
   - Citing a specific value (e.g. "a 0.3 GPA decrease") that does not match the output
   - Describing group differences that are not statistically supported
   - Overstating effect size or precision
+  - A test statistic printed next to a p-value it did not produce (see Task 1b, statistic/p pairing)
 - Also check:
   - Figure descriptions match what the figure actually shows
   - Table notes and column headers match the model being reported
   - Footnotes citing specific numbers are accurate
 
 Report: list of consistent claims (brief), and any mismatches with manuscript location + the actual value from the output.
+
+---
+
+### Task 5: External Readiness (no internal language)
+
+Goal: everything that ships (the manuscript, supplement, cover letter, response letter, figure and table notes, the public code, and its comments and README) should read cleanly to an outsider: a reviewer, an editor, or someone cloning the replication repo. It should not reveal the project's revision history, internal deliberation, or who said what.
+
+Scan every submitted file and every file in the public code/replication package. Flag:
+
+- **Revision-history language**: "earlier/previous/prior versions of this work", "in an earlier draft", "we now", "we previously", "originally", "was X, now Y", "changed from", "updated to", "the old/new spec", "no longer", "as before".
+- **Internal reviewer or coauthor references**: "a reviewer concerned that…", "[Name]'s comment", "per [name]", "[name]'s edit", "as [name] suggested", first names of collaborators, personal nicknames, or pre-empting an imagined reviewer ("a skeptic might…" framed as rebuttal of an internal critique).
+- **Internal thinking or workflow notes**: TODO, FIXME, XXX, TK, "check this", "not sure", "hack", "temporary", "for now", "placeholder", "[run pipeline]" stubs, fact-check IDs (A4, B27…), and changelog-style comments narrating bug fixes ("fixed the bug where…", "Figure 2 used to…").
+- **Leftover artifacts**: commented-out alternative text in `.tex`, `\iffalse` blocks, `% old:` lines, tracked-changes macros (`\DIFadd`, `\DIFdel`), unused `\label`s pointing at cut figures, and file names like `*_old`, `*_v2`, `*_final_FINAL`.
+- **Blind-review leaks** (when the venue is anonymized): author names, affiliations, funders, lab names, emails, identifying repository links (a figshare/OSF/GitHub record that lists an author), self-citations not in the venue's anonymized form, "our previous work (Name, year)", and file metadata (PDF Author field, `.docx` creator).
+
+Suggested sweep (adapt the paths):
+```bash
+grep -rniE "earlier version|previous version|prior version|earlier draft|we now|originally|no longer|used to|was [0-9.]+|reviewer|TODO|FIXME|XXX|\bTK\b|hack|for now|placeholder|DIFadd|DIFdel|iffalse" manuscript/*.tex code/ README* \
+  --include='*.tex' --include='*.py' --include='*.R' --include='*.qmd' --include='*.md' --include='*.sh'
+grep -rniE "<collaborator first and last names>" manuscript/ code/
+pdfinfo manuscript/*.pdf | grep -i "author\|creator"
+```
+Grep hits are candidates, not verdicts: "reviewer" in a cited paper title or "no longer" in a substantive claim is fine. Read each hit in context.
+
+Fix by stating the current fact affirmatively ("Table S10 compares the main estimate with an alternative specification"), not by explaining what changed. Do not replace deleted internal rationale with new over-explaining sentences. Code comments may explain *why* the code does something, but not the history of how it got there; that belongs in git.
+
+Report: list of hits with file + line, the offending text, and a proposed neutral rewrite or deletion.
 
 ---
 
@@ -115,7 +145,7 @@ Report: list of consistent claims (brief), and any mismatches with manuscript lo
    ```
    Understand which scripts produce which outputs, and which outputs are cited in the manuscript.
 
-3. Run all four tasks. Be thorough — the value of this audit is catching things humans miss.
+3. Run all five tasks. Be thorough — the value of this audit is catching things humans miss.
 
 4. Produce a final report organized by task, with:
    - A summary verdict (clean / issues found)
@@ -143,6 +173,10 @@ Report: list of consistent claims (brief), and any mismatches with manuscript lo
 
 ### Task 4: Narrative Consistency
 [CONSISTENT / MISMATCHES FOUND]
+- ...
+
+### Task 5: External Readiness
+[CLEAN / INTERNAL LANGUAGE FOUND]
 - ...
 
 ### Summary

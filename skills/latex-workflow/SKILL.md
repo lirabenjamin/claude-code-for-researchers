@@ -251,6 +251,13 @@ The PDF is the review artifact.
 
 ---
 
+### Showing changes
+
+For a tracked-changes or before/after PDF, use one canonical tool (e.g., a dedicated
+`latexdiff` wrapper skill or script) rather than calling latexdiff by hand with ad hoc flags each time.
+
+---
+
 ## 7) Reproducibility Rules
 
 - Absolutely NO magic numbers.
