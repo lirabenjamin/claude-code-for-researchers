@@ -96,7 +96,7 @@ config_note_for() {
     log-off)             echo "{{WORKSPACE}} and {{PHONE}} placeholders in SKILL.md" ;;
     opportunity-hunter)  echo "{{REPORTS_DIR}} placeholder in SKILL.md" ;;
     wbl-form-filler)     echo "Known Defaults block (Wharton-specific — adapt for your lab)" ;;
-    qualtrics-survey)    echo ".env needs QUALTRICS_API_TOKEN + QUALTRICS_DATA_CENTER" ;;
+    qualtrics-survey)    echo "API token in ~/.qualtrics.env — see skills/qualtrics-survey/SETUP.md" ;;
     render-survey)       echo "Render + MongoDB Atlas accounts; OPENAI_API_KEY for AI tasks" ;;
     notify-me)           echo "macOS Messages + your phone number" ;;
     gws)                 echo "gws CLI must be installed" ;;

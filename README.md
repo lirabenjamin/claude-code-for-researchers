@@ -75,7 +75,7 @@ After installing, **restart Claude Code** (or start a fresh session). Skills app
 | `log-off` | `{{WORKSPACE}}`, `{{PHONE}}` (same as plate-check) |
 | `opportunity-hunter` | `{{REPORTS_DIR}}` (where opportunity reports get saved) |
 | `wbl-form-filler` | All defaults in the "Known Defaults" block (your name, email, faculty contact, IRB, budget codes). Wharton-specific — adapt for your own lab's forms. |
-| `qualtrics-survey` | Needs `QUALTRICS_API_TOKEN` and `QUALTRICS_DATA_CENTER` in a `.env` file |
+| `qualtrics-survey` | Needs `QUALTRICS_API_TOKEN` and `QUALTRICS_DATA_CENTER`, saved once in `~/.qualtrics.env`. Step-by-step guide: [`skills/qualtrics-survey/SETUP.md`](skills/qualtrics-survey/SETUP.md) |
 | `render-survey` | Needs Render + MongoDB Atlas accounts + `OPENAI_API_KEY` if using AI tasks |
 | `notify-me` | Uses macOS Messages + your phone number |
 | `gws` | Requires the `gws` CLI installed and authed for Google Workspace integration |
